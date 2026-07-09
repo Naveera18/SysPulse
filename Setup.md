@@ -1,129 +1,168 @@
-# Build Instructions — SysPulse
+# Build Instructions
 
-SysPulse is a C++17 / Qt6 (Widgets) application built with CMake. It has been
-verified on **Windows** (MSVC/MinGW) and **Linux** (GCC, `/proc`-based
-monitoring).
+This guide explains how to build and run **SysPulse**.
 
 ---
 
-## 1. Prerequisites
+## 1. Install Prerequisites
 
-| Tool | Minimum version | Notes |
-|---|---|---|
-| CMake | 3.16 | `winget install Kitware.CMake` (Windows) or your package manager on Linux |
-| Qt6 | 6.x, Widgets + Core + Gui modules | Qt Online Installer, or `vcpkg install qt6-base`, or your distro's `qt6-base-dev` package |
-| Compiler | MSVC (VS 2019+) or MinGW-w64 on Windows; GCC 9+ or Clang on Linux | Must match the Qt kit you installed |
-| pthreads | Linux only | Usually preinstalled; CMake finds it via `find_package(Threads REQUIRED)` |
+Install the following software:
 
-Windows-only libraries linked automatically by CMake: `pdh`, `psapi` (for
-process/performance data via WinAPI).
+* Qt 6.x
+* CMake (3.16 or newer)
+* C++17 compatible compiler
 
----
+### Windows
 
-## 2. Get the source
+Recommended:
+
+* Visual Studio 2022
+* Qt 6 (MSVC kit)
+* CMake
+
+### Linux
+
+Example (Ubuntu):
 
 ```bash
-git clone <YOUR_GITHUB_REPO_URL>
+sudo apt install cmake g++
+sudo apt install qt6-base-dev
+```
+
+---
+
+## 2. Clone the Repository
+
+```bash
+git clone https://github.com/Naveera18/SysPulse.git
 cd SysPulse
 ```
 
-(Or unzip the submitted archive and `cd` into the `SysPulse` folder.)
-
 ---
 
-## 3. Build — Command Line (Windows PowerShell)
-
-```powershell
-cmake -B build -S .
-cmake --build build --config Release
-```
-
-If CMake can't auto-locate Qt6, point it at your Qt install:
-
-```powershell
-cmake -B build -S . -DCMAKE_PREFIX_PATH="C:/Qt/6.7.0/msvc2019_64"
-```
-
-Run it:
-
-```powershell
-.\build\SysPulse.exe
-# or, if your generator produces a config subfolder:
-.\build\Release\SysPulse.exe
-```
-
----
-
-## 4. Build — Command Line (Linux)
+## 3. Create a Build Directory
 
 ```bash
-cmake -B build -S .
-cmake --build build -j$(nproc)
-./build/SysPulse
+mkdir build
+cd build
 ```
 
-If Qt6 isn't found, install the dev package (Debian/Ubuntu example):
+---
+
+## 4. Configure the Project
 
 ```bash
-sudo apt install qt6-base-dev cmake g++
+cmake ..
+```
+
+If multiple Qt versions are installed, specify the Qt installation path:
+
+```bash
+cmake .. -DCMAKE_PREFIX_PATH="path/to/Qt/6.x"
 ```
 
 ---
 
-## 5. Build — VS Code (Windows or Linux)
+## 5. Build the Project
 
-1. Install extensions **CMake Tools** and **C/C++** (both Microsoft).
-2. Open the project folder: `code SysPulse`
-3. `Ctrl+Shift+P` → **CMake: Select a Kit** → choose the kit matching your
-   Qt6 install (e.g. "Visual Studio Community 2022 - amd64" or your MinGW
-   64-bit kit).
-4. If Qt6 isn't auto-detected, add to `.vscode/settings.json`:
-   ```json
-   {
-     "cmake.configureArgs": [
-       "-DCMAKE_PREFIX_PATH=C:/Qt/6.7.0/msvc2019_64"
-     ]
-   }
-   ```
-   (adjust the path to your actual Qt6 install location)
-5. `Ctrl+Shift+P` → **CMake: Configure**, then **CMake: Build**.
-6. Press the ▶ **Run** button in the CMake Tools status bar, or run the
-   built executable directly as shown above.
+### Windows
 
----
-
-## 6. First-run behavior
-
-On first launch, SysPulse writes next to the executable:
-- `config.json` — default monitoring interval, thresholds, and paths
-- `logs/` — `performance_log.csv`, `alerts_log.csv`
-- `reports/` — generated report exports (created on demand from the Logs & Reports tab)
-
-All of these are also configurable live from the **Settings** tab without
-restarting the app.
-
----
-
-## 7. Distributing a built binary (Windows)
-
-Qt apps need their DLLs alongside the `.exe` to run on a machine without Qt
-installed:
-
-```powershell
-windeployqt build\SysPulse.exe
+```bash
+cmake --build . --config Release
 ```
 
-This copies the required Qt DLLs and the `platforms/` plugin folder next to
-the executable. Without this step, the app may fail to launch with a
-"missing Qt platform plugin" error on machines without a full Qt install.
+### Linux
+
+```bash
+cmake --build .
+```
 
 ---
 
-## 8. Troubleshooting
+## 6. Run the Application
 
-| Symptom | Fix |
-|---|---|
-| `cmake` not recognized in terminal | Restart the terminal after installing CMake so PATH updates take effect, or call the full path directly (`C:\Program Files\CMake\bin\cmake.exe`) |
-| `Could NOT find Qt6` | Pass `-DCMAKE_PREFIX_PATH=<path-to-Qt-kit>` pointing at the Qt6 install matching your compiler/architecture |
-| App launches with no window / plugin errors | Run `windeployqt` on the `.exe`, or manually copy the Qt `platforms` folder next to it |
-| `Could NOT find WrapVulkanHeaders` during configure | Harmless — SysPulse doesn't use Vulkan; this is a Qt6 internal optional feature check and can be ignored |
+Windows:
+
+```bash
+Release/SysPulse.exe
+```
+
+or
+
+```bash
+SysPulse.exe
+```
+
+Linux:
+
+```bash
+./SysPulse
+```
+
+---
+
+## Configuration
+
+Edit the configuration file located at:
+
+```
+config/config.json
+```
+
+to customize monitoring intervals and alert thresholds.
+
+---
+
+## Output
+
+Generated reports:
+
+```
+reports/
+```
+
+Generated logs:
+
+```
+logs/
+```
+
+---
+
+## Troubleshooting
+
+### CMake cannot find Qt
+
+Specify the Qt installation path during configuration:
+
+```bash
+cmake .. -DCMAKE_PREFIX_PATH="C:/Qt/6.x/msvc2022_64"
+```
+
+### Build directory already exists
+
+Delete the existing build directory and create a new one:
+
+```bash
+rm -rf build
+mkdir build
+```
+
+or on Windows:
+
+```cmd
+rmdir /S build
+mkdir build
+```
+
+---
+
+## Clean Build
+
+```bash
+cmake --build . --target clean
+```
+
+or simply delete the **build** directory and repeat the build steps.
+
+
