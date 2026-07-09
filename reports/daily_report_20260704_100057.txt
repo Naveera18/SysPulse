@@ -1,0 +1,9 @@
+===== SysPulse Daily Performance Report =====
+Samples analyzed: 6
+
+CPU Usage    -> avg: 1.72%  min: 0.00%  max: 4.20%
+Memory Usage -> avg: 7.27%  min: 7.20%  max: 7.29%
+Disk Usage   -> avg: 3.47%  min: 3.47%  max: 3.47%
+
+Period: 2026-07-04 10:00:15 to 2026-07-04 10:00:23
+Active processes (last sample): 59

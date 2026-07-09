@@ -1,0 +1,7 @@
+===== SysPulse System Health Report =====
+
+CPU Health:    Healthy (avg 1.72%)
+Memory Health: Healthy (avg 7.27%)
+Disk Health:   Healthy (avg 3.47%)
+
+Overall Status: System Stable

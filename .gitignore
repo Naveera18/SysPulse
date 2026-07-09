@@ -1,0 +1,63 @@
+# Build directories
+build/
+build-*/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+compile_commands.json
+CTestTestfile.cmake
+Testing/
+install_manifest.txt
+
+# CMake API
+.cmake/
+
+# Qt
+.qt/
+*_autogen/
+*.qrc.depends
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+
+# Executables
+*.exe
+*.out
+*.app
+*.dll
+*.so
+*.dylib
+
+# Object files
+*.o
+*.obj
+*.a
+*.lib
+*.exp
+*.pdb
+
+# Visual Studio Code
+.vscode/
+!.vscode/extensions.json
+
+# Visual Studio
+.vs/
+*.VC.db
+
+# Qt Creator
+*.pro.user
+*.pro.user.*
+*.autosave
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+*.bak
+*.swp
